@@ -1,0 +1,27 @@
+name: macOS plugins
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git JUCE
+          cmake -S . -B build -DJUCE_DIR="$PWD/JUCE" -DCMAKE_BUILD_TYPE=Release '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+          cmake --build build --parallel 3 --target Check Pulse_VST3
+          build/Check
+          bundle=build/Pulse_artefacts/Release/VST3/dvd.pulse.vst3
+          lipo -verify_arch arm64 x86_64 "$bundle"/Contents/MacOS/*
+          codesign --force --sign - "$bundle"
+          ditto -c -k --keepParent "$bundle" plugins.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dvd.pulse-macOS
+          path: plugins.zip
+          if-no-files-found: error
