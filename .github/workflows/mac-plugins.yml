@@ -17,7 +17,7 @@ jobs:
           cmake --build build --parallel 3 --target Check Pulse_VST3
           build/Check
           bundle=build/Pulse_artefacts/Release/VST3/dvd.pulse.vst3
-          lipo -verify_arch arm64 x86_64 "$bundle"/Contents/MacOS/*
+          lipo "$bundle"/Contents/MacOS/* -verify_arch arm64 x86_64
           codesign --force --sign - "$bundle"
           ditto -c -k --keepParent "$bundle" plugins.zip
       - uses: actions/upload-artifact@v4
