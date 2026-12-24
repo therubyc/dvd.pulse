@@ -193,4 +193,5 @@ struct Panel:AudioProcessorEditor,Timer{
  }
 };
 }
+AudioProcessorEditor* Pulse::createEditor(){return new Panel(*this);}
 AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new Pulse();}
