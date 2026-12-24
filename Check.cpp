@@ -12,7 +12,7 @@ int main(){
  Patch p=preset(0);
  if(locate(0,p.data()+lane(0)).index||locate(-.01,p.data()+lane(0)).index!=15||locate(4,p.data()+lane(0)).index)return 2;
  for(int rate:{44100,48000,96000}){
- Engine e; float a[513],b[513],*buf[]={a,b};
+ Engine e; float a[513],b[513],*const buf[]={a,b};
  for(int k=0;k<7;k++){
  p=preset(k%6);e.prepare(rate,p);e.beat=-4;
  double err=0;

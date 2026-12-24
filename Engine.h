@@ -103,7 +103,7 @@ struct Engine{
  for(int n=0;n<8;n++)m[n]=0;
  std::copy_n(p.begin(),Controls,u);
  }
- void render(float** buf,int frames,const Patch& p){
+ void render(float* const* buf,int frames,const Patch& p){
  using namespace std;
  double inc=clamp(bpm,20.,400.)/(60*sr);
  float coeff[8],depth[8][8];bool active[8]{};
