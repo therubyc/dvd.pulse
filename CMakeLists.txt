@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
-project(Pulse VERSION 0.1.0 LANGUAGES C CXX)
+project(Pulse VERSION 0.2.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 add_subdirectory("${JUCE_DIR}" JUCE)
-juce_add_plugin(Pulse COMPANY_NAME DVD BUNDLE_ID audio.dvd.pulse PLUGIN_MANUFACTURER_CODE Dvds PLUGIN_CODE PlsQ FORMATS VST3 PRODUCT_NAME "dvd.pulse" VST3_CATEGORIES Fx Modulation)
+juce_add_plugin(Pulse COMPANY_NAME DVD BUNDLE_ID audio.dvd.pulse2 PLUGIN_MANUFACTURER_CODE Dvds PLUGIN_CODE PlsR FORMATS VST3 PRODUCT_NAME "dvd.pulse2" VST3_CATEGORIES Fx Modulation)
 target_sources(Pulse PRIVATE Plugin.cpp)
 target_compile_definitions(Pulse PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Pulse PRIVATE juce::juce_audio_utils juce::juce_recommended_config_flags)
 add_executable(Check Check.cpp)
+
